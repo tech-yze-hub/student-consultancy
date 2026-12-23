@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Brand tokens: change these to re-skin the whole site. */
+@theme {
+  --color-primary: #0f2747;
+  --color-primary-soft: #1d3c66;
+  --color-secondary: #e8eef4;
+  --color-accent: #0f6f6c;
+  --color-accent-soft: #dff0ee;
+  --color-highlight: #e3a33b;
+  --color-background: #faf7f0;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #526077;
+  --color-border: #e3ddd0;
+  --color-danger: #a3231b;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgb(15 39 71 / 0.06);
+  --shadow-raised: 0 12px 30px -14px rgb(15 39 71 / 0.3);
+  --container-page: 75rem;
+  --spacing-section: clamp(3rem, 7vw, 5.5rem);
+  --duration-fast: 150ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #8c95a6;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+@utility arch {
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+/* Lock the page while a drawer or lightbox is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--color-text);
+}
+dialog::backdrop {
+  background: rgb(9 20 38 / 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
